@@ -1,126 +1,288 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mitchell Dubin | IT / OT / Industrial Electronics Technician</title>
-  <meta name="description" content="Resume website for Mitchell Dubin, an electronics technician and former Navy electrician focused on IT, OT, industrial controls, PLCs, VFDs, and critical infrastructure." />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitchell Dubin | Automation &amp; Controls Technician</title>
+  <meta name="description" content="Mitchell Dubin: automation and controls technician with 15 years of industrial electrical experience. Allen-Bradley, Siemens Step 7 and TI 505 PLCs, VFDs, HMIs, and OT security. Montevallo, Alabama.">
+  <meta property="og:title" content="Mitchell Dubin | Automation &amp; Controls Technician">
+  <meta property="og:description" content="15 years of industrial electrical work, from the Naval Nuclear Power Program to rebar mill production. PLCs, drives, HMIs, and OT security.">
+  <meta property="og:url" content="https://www.mitchthedubs.com/">
+  <meta property="og:type" content="profile">
+  <link rel="canonical" href="https://www.mitchthedubs.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
-      <div>
-        <h1>Mitchell Dubin</h1>
-        <p class="subtitle">IT / OT / Industrial Electronics Technician</p>
-        <p class="location">Montevallo, Alabama</p>
-      </div>
-      <div class="contact-card" aria-label="Contact information">
-        <a href="mailto:mitchdubs626@gmail.com">mitchdubs626@gmail.com</a>
-        <a href="tel:+19415491751">(941) 549-1751</a>
-      </div>
-    </section>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <section class="summary card">
-      <h2>Professional Summary</h2>
-      <p>
-        Experienced plant technician and former Navy electrician with strong skills in PLC programming,
-        VFDs, and troubleshooting systems from low-voltage controls to 480 VAC equipment. Currently
-        pursuing a Bachelor of Science in Information Technology and actively moving deeper into the IT field.
-        Known for strong independent work, team leadership, attention to detail, and keeping complex
-        industrial equipment running safely.
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="mark" href="#main">Mitchell Dubin</a>
+      <nav aria-label="Sections">
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#homelab">Homelab</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="name">
+      <h1 id="name">Mitchell Dubin</h1>
+      <p class="role">Automation &amp; controls technician</p>
+      <p class="lede">
+        Fifteen years keeping industrial equipment running, from naval reactor plants to
+        high-speed can lines to a rebar mill. I program and troubleshoot PLCs and drives,
+        and I'm finishing a B.S. in IT focused on securing the control systems I work on.
       </p>
+
+      <!-- Career drawn as a ladder-logic rung: each role is a contact in series, the coil is the job I'm after. -->
+      <figure class="rung-figure">
+        <ol class="rung" aria-label="Career path, drawn as a ladder logic rung">
+          <li class="contact" style="--i:0">
+            <span class="tag">U.S. Navy</span>
+            <span class="glyph" aria-hidden="true"></span>
+            <span class="addr">Nuclear EM, 2011–2018</span>
+          </li>
+          <li class="contact" style="--i:1">
+            <span class="tag">Ball Corp.</span>
+            <span class="glyph" aria-hidden="true"></span>
+            <span class="addr">Plant electronics, 2019–2024</span>
+          </li>
+          <li class="contact" style="--i:2">
+            <span class="tag">Nucor</span>
+            <span class="glyph" aria-hidden="true"></span>
+            <span class="addr">Electronics tech, 2024–now</span>
+          </li>
+          <li class="coil" style="--i:3">
+            <span class="tag">Next role</span>
+            <span class="glyph" aria-hidden="true"></span>
+            <span class="addr">Automation &amp; controls</span>
+          </li>
+        </ol>
+        <figcaption>Every contact closed. Looking for the next coil to energize.</figcaption>
+      </figure>
+
+      <div class="actions">
+        <a class="btn primary" href="Mitchell-Dubin-Resume-2026.pdf" download>Download resume (PDF)</a>
+        <a class="btn" href="mailto:mitchdubs626@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/Dubstep-626">GitHub</a>
+      </div>
     </section>
 
-    <section class="grid two-column">
-      <div class="card">
-        <h2>Core Strengths</h2>
-        <ul class="tag-list">
-          <li>PLC Troubleshooting</li>
-          <li>VFD Programming</li>
-          <li>Industrial Controls</li>
-          <li>480 VAC Systems</li>
-          <li>High-Voltage DC Motors</li>
-          <li>AC Overhead Cranes</li>
-          <li>Linux & IT Growth</li>
-          <li>Team Leadership</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h2>Focus Areas</h2>
-        <ul class="clean-list">
-          <li>Critical infrastructure IT and OT systems</li>
-          <li>Industrial automation and control systems</li>
-          <li>Networked production equipment</li>
-          <li>Reliability, safety, and downtime reduction</li>
-        </ul>
+    <section class="block" id="facts" aria-label="At a glance">
+      <div class="wrap">
+        <dl class="facts">
+          <div><dt>Platforms</dt><dd>Allen-Bradley, Siemens Step 7, Siemens/TI 505</dd></div>
+          <div><dt>Drives</dt><dd>PowerFlex, Yaskawa, ABB, DC drives</dd></div>
+          <div><dt>Voltage</dt><dd>LV DC to 480 VAC; 4160 V in the Navy</dd></div>
+          <div><dt>Based in</dt><dd>Montevallo, AL (Birmingham area)</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Work Experience</h2>
-      <!-- ... your existing work experience (unchanged) ... -->
-      <article class="job">
-        <div class="job-header">
+    <section class="block" id="experience" aria-labelledby="exp-h">
+      <div class="wrap">
+        <h2 id="exp-h">Experience</h2>
+
+        <ol class="jobs">
+          <li class="job">
+            <div class="job-head">
+              <h3>Electronics Technician</h3>
+              <p class="where">Nucor, Birmingham, AL</p>
+              <p class="when"><time datetime="2024">2024</time> – present</p>
+            </div>
+            <ul>
+              <li>Program and troubleshoot Allen-Bradley PLCs and PowerFlex, Yaskawa, and ABB drives to keep a rebar mill producing.</li>
+              <li>Diagnose and repair large DC motors, DC drives, and AC overhead crane controls.</li>
+              <li>Maintain controls and instrumentation from low-voltage DC to 480 VAC, including 4–20 mA loops, encoders, and sensors.</li>
+              <li>Use knowledge of the mill process to isolate faults fast and return equipment to service safely under NFPA 70E and LOTO.</li>
+            </ul>
+          </li>
+
+          <li class="job">
+            <div class="job-head">
+              <h3>Plant Electronic Technician</h3>
+              <p class="where">Ball Corporation, Kent, WA</p>
+              <p class="when"><time datetime="2019-07">Jul 2019</time> – 2024</p>
+            </div>
+            <ul>
+              <li>Troubleshot, modified, and upgraded PLC logic on high-speed can lines in RSLogix, Step 7, and FasTrak 505.</li>
+              <li>Supported PanelView and Wonderware HMIs and the EtherNet/IP networks linking PLCs, drives, and devices.</li>
+              <li>Installed, programmed, commissioned, and decommissioned VFDs on production lines.</li>
+              <li>Traced root causes from field devices through controls to restore lines quickly and stop repeat failures.</li>
+            </ul>
+          </li>
+
+          <li class="job">
+            <div class="job-head">
+              <h3>Electrical Assistant</h3>
+              <p class="where">Electric Boat, Bangor, WA</p>
+              <p class="when"><time datetime="2018-10">Oct</time> – <time datetime="2018-12">Dec 2018</time></p>
+            </div>
+            <ul>
+              <li>Supported electrical restoration of submarine SSBN 731: conduit, cable routing, ESOMS documentation, and WAF procedures.</li>
+            </ul>
+          </li>
+
+          <li class="job">
+            <div class="job-head">
+              <h3>Electrician's Mate (Nuclear)</h3>
+              <p class="where">U.S. Navy, Naval Nuclear Power Program</p>
+              <p class="when"><time datetime="2011-03">Mar 2011</time> – <time datetime="2018-04">Apr 2018</time></p>
+            </div>
+            <ul>
+              <li>Operated and monitored naval reactor plant systems; diagnosed abnormalities and took corrective action under strict procedural control.</li>
+              <li>Installed, tested, and repaired electrical systems up to 4160 V load centers, including microprocessor-based controls.</li>
+              <li>Trained junior sailors, inspected for hazards, and advised leadership on operational risk; led watch teams as Chief of the Guard.</li>
+              <li>Final assignment as Mobilization LPO: managed reservist deployments and wrote command policies and procedures.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="skills-h">
+      <div class="wrap">
+        <h2 id="skills-h">Skills</h2>
+        <dl class="skills">
           <div>
-            <h3>Electronics Technician</h3>
-            <p>Nucor — Birmingham, AL</p>
+            <dt>PLCs</dt>
+            <dd>Allen-Bradley Studio 5000 and RSLogix 500/5000 (ladder, FBD); Siemens Step 7; Siemens/TI 505 with FasTrak 505 Workshop</dd>
           </div>
-          <span>2024 – Present</span>
-        </div>
-        <ul>
-          <li>Maintain and repair electronic control systems in a high-volume steel mill environment.</li>
-          <li>Program and troubleshoot VFDs and PLCs to minimize production downtime.</li>
-          <li>Diagnose electrical issues across low-voltage DC to 480 VAC equipment.</li>
-          <li>Repair, maintain, and troubleshoot high-voltage DC motors and AC overhead cranes.</li>
-          <li>Operate scissor lifts, boom lifts, and forklifts for maintenance and repairs.</li>
+          <div>
+            <dt>HMI and SCADA</dt>
+            <dd>Allen-Bradley PanelView; AVEVA Wonderware</dd>
+          </div>
+          <div>
+            <dt>Networks</dt>
+            <dd>EtherNet/IP between PLCs, drives, and field devices</dd>
+          </div>
+          <div>
+            <dt>Drives and motors</dt>
+            <dd>PowerFlex, Yaskawa, and ABB VFDs (install, programming, startup); DC drives; large DC motors; overhead crane controls</dd>
+          </div>
+          <div>
+            <dt>Instrumentation</dt>
+            <dd>4–20 mA loops, encoders, proximity and photoelectric sensors, calibration, conveyor line-speed measurement</dd>
+          </div>
+          <div>
+            <dt>Power and test gear</dt>
+            <dd>LV DC to 480 VAC; 4160 V load centers; electrical prints, multimeters, megger, oscilloscope</dd>
+          </div>
+          <div>
+            <dt>Safety</dt>
+            <dd>NFPA 70E, lockout/tagout, arc flash practices</dd>
+          </div>
+          <div>
+            <dt>IT and OT</dt>
+            <dd>Linux, Docker, Proxmox VE, Tailscale, DNS, nginx, Prometheus and Grafana, bash, systemd, Python</dd>
+          </div>
+          <div>
+            <dt>Equipment</dt>
+            <dd>Scissor lifts, boom lifts, forklifts</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" id="homelab" aria-labelledby="lab-h">
+      <div class="wrap">
+        <h2 id="lab-h">Homelab</h2>
+        <p class="section-lede">
+          A small infrastructure lab I run the way I'd want a plant network run: nothing exposed to
+          the internet, everything monitored, and a written procedure for when it breaks.
+        </p>
+
+        <figure class="lab-map">
+          <div class="tier">
+            <p class="tier-name">Always on</p>
+            <div class="node">
+              <h3>Lenovo M920q</h3>
+              <p>Debian and Docker. Dashboards, monitoring, alerting, reverse proxy.</p>
+            </div>
+            <div class="node">
+              <h3>UGREEN DXP2800 NAS</h3>
+              <p>Storage, backups, split DNS, and the UPS connection.</p>
+            </div>
+          </div>
+          <div class="tier">
+            <p class="tier-name">On demand</p>
+            <div class="node">
+              <h3>Dell PowerEdge T430</h3>
+              <p>Proxmox VE hypervisor. Powered up remotely over iDRAC when I need it.</p>
+            </div>
+          </div>
+          <figcaption>Remote access is Tailscale only. A CyberPower UPS feeds all three.</figcaption>
+        </figure>
+
+        <ul class="lab-points">
+          <li><strong>Monitoring that alerts.</strong> Prometheus, Grafana, Uptime Kuma, and Scrutiny watch uptime, drive and RAID health, UPS load, and backups, and page a Discord channel.</li>
+          <li><strong>Ordered shutdown on power loss.</strong> NUT on a CyberPower UPS shuts the hypervisor, services host, and NAS down in sequence before the battery runs out.</li>
+          <li><strong>Backups with a restore plan.</strong> Nightly exports and a weekly encrypted off-site copy, run by bash and systemd timers, plus a written restore runbook.</li>
+          <li><strong>Right-sized hardware.</strong> Moved the service stack off an overloaded NAS onto a dedicated low-power host, so the NAS only handles storage and the UPS.</li>
         </ul>
-      </article>
-      <!-- Other jobs remain the same -->
-    </section>
 
-    <section class="grid two-column">
-      <div class="card">
-        <h2>Education</h2>
-        <div class="education-item">
-          <h3>Bachelor of Science in Information Technology</h3>
-          <p>Thomas Edison State University</p>
-          <p>Currently pursuing</p>
-        </div>
-        <div class="education-item">
-          <h3>Naval Nuclear Propulsion Training Command</h3>
-          <p>Nuclear Electrician Basic Training and Naval Nuclear Power School</p>
-        </div>
-        <div class="education-item">
-          <h3>Prew Academy</h3>
-          <p>High School Diploma, Valedictorian</p>
-        </div>
-      </div>
-      <div class="card">
-        <h2>Additional Skills</h2>
-        <ul class="clean-list">
-          <li>Functional knowledge of Python</li>
-          <li>Fluent with AB and Siemens PLC languages</li>
-          <li>Microsoft Office: Word, Excel, PowerPoint</li>
-          <li>Advanced First Aid certified, AHA and Red Cross</li>
-          <li>Naval Security Forces trained</li>
-          <li>Drug and Alcohol Program Advocate</li>
-          <li>Motorcycle Coordinator and safety trainer</li>
-        </ul>
+        <p><a class="text-link" href="https://github.com/Dubstep-626/homelab">Configs, scripts, and runbooks on GitHub</a></p>
       </div>
     </section>
 
-    
-    <section class="card">
-      <h2>Certifications</h2>
-      <div class="cert-item">
-        <h3>Google IT Support Professional Certificate</h3>
-        <p>Google • 2026</p>
-        <h3>Google Cybersecurity Professional Certificate</h3>
-        <p>Google • 2026</p>
+    <section class="block" id="training" aria-labelledby="train-h">
+      <div class="wrap two">
+        <div>
+          <h2 id="train-h">Education</h2>
+          <ul class="plain">
+            <li>
+              <h3>B.S. Information Technology, ICS/SCADA security focus</h3>
+              <p>Thomas Edison State University, in progress</p>
+            </li>
+            <li>
+              <h3>Naval Nuclear Power School and Nuclear Electrician Basic Training</h3>
+              <p>Naval Nuclear Propulsion Training Command</p>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2>Certifications</h2>
+          <ul class="plain">
+            <li>
+              <h3>Google Cybersecurity Professional Certificate</h3>
+              <p>2026</p>
+            </li>
+            <li>
+              <h3>Google IT Support Professional Certificate</h3>
+              <p>2026</p>
+            </li>
+            <li>
+              <h3>Advanced First Aid</h3>
+              <p>AHA and American Red Cross</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
+    <section class="block contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h">Contact</h2>
+        <p class="section-lede">Hiring for automation, controls, or OT roles in the Birmingham area or beyond? I'd like to hear about it.</p>
+        <dl class="contact-list">
+          <div><dt>Email</dt><dd><a href="mailto:mitchdubs626@gmail.com">mitchdubs626@gmail.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+19415491751">(941) 549-1751</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/mitchell-dubin-55146b160/">mitchell-dubin</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/Dubstep-626">Dubstep-626</a></dd></div>
+        </dl>
+        <a class="btn primary" href="Mitchell-Dubin-Resume-2026.pdf" download>Download resume (PDF)</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="wrap foot">
+    <p>Mitchell Dubin, Montevallo, Alabama</p>
+  </footer>
 </body>
 </html>
