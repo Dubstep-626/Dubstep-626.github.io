@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deus Lab · state of the lab</title>
+<meta name="description" content="Self-hosted homelab · built to practice building it">
+<style>
+:root{--bg:#0d1117;--panel:#141a22;--line:#263040;--txt:#d6dde6;--mut:#8592a3;--blue:#5aa2ff;--teal:#3ccfbf;
+--amber:#f0b44c;--green:#4fd17f;--red:#ff6b6b;--violet:#b58cff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:28px 20px 40px}
+h1{margin:0;font-size:30px;letter-spacing:-.02em}h2{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin:0 0 12px}
+h3{margin:0;font-size:16px}h4{margin:0 0 8px;font-size:13px;color:var(--blue)}
+small{display:block;color:var(--mut);font-size:12px}.muted{color:var(--mut)}.small{font-size:12px}code{font-family:var(--mono);font-size:12px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+.top p{margin:4px 0 0}.gen{text-align:right}.gen b{font-family:var(--mono);font-size:13px}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chip{display:inline-block;font:500 11.5px/1 var(--mono);padding:5px 8px;border:1px solid var(--line);border-radius:999px;color:var(--mut);margin:2px 4px 2px 0;white-space:nowrap}
+.chip.ok{color:var(--green);border-color:#2b5a3c}.chip.warn{color:var(--amber);border-color:#5e4a22}.chip.bad{color:var(--red);border-color:#5c2c2c}
+.chip.teal{color:var(--teal);border-color:#1f5550}.chip.dash{border-style:dashed}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}.main{order:-1}.gen{text-align:left}}
+aside,.main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel.good{border-color:#2b5a3c}.big{font-size:22px;font-weight:700;color:var(--green);margin:0 0 6px}
+.net{display:flex;justify-content:space-between;gap:8px;padding:8px 0 8px 10px;border-left:3px solid var(--blue);margin-bottom:8px}
+.net.c-amber{border-color:var(--amber)}.net.c-teal{border-color:var(--teal)}.net.c-violet{border-color:var(--violet)}
+.tight{margin:0;padding-left:18px}.tight li{margin:3px 0;color:var(--mut)}
+.mini{padding:8px 0;border-bottom:1px solid var(--line)}.mini:last-child{border:0}.mini.planned{opacity:.75}
+.jobs{width:100%;border-collapse:collapse;font-size:12.5px}.jobs td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.jobs td:first-child{font-family:var(--mono);color:var(--teal);white-space:nowrap;padding-right:10px}
+.chain{display:flex;flex-direction:column;align-items:center}
+.node{text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:280px;background:#10161e}
+.node.cloud{border-radius:999px;border-style:dashed}.ports{font-family:var(--mono);margin-top:4px;color:var(--teal)}
+.wire,.fan{width:2px;height:20px;background:var(--blue);margin:0 auto}
+.hosts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;border-top:2px solid var(--blue);padding-top:16px}
+.host{border:1px solid var(--line);border-radius:10px;padding:12px;background:#10161e;display:flex;flex-direction:column;gap:6px}
+.host header{display:flex;align-items:flex-start;gap:8px}.host header>div{flex:1}.ip{color:var(--blue)}
+.state{font:12px var(--mono)}.state.up{color:var(--green)}.state.idle{color:var(--amber)}.state.down{color:var(--red)}.state.unk{color:var(--mut)}
+.meta{font-size:12px}.specs{margin:0;padding-left:16px;font-size:12.5px}.specs li{margin:2px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mut);margin-top:5px;flex:none;display:inline-block}
+.dot.up{background:var(--green);box-shadow:0 0 8px var(--green)}.dot.idle{background:var(--amber)}.dot.down{background:var(--red)}
+.dot.sm{width:7px;height:7px;margin:0 7px 1px 0}
+.stacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.stack{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.stack ul{list-style:none;margin:0;padding:0}
+.stack li{padding:3px 0;font-size:13px}.stack li small{display:inline;margin-left:6px}
+.pipe{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:8px 0}
+.step{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#10161e}
+.where{font-family:var(--mono);color:var(--violet)!important}.arrow{align-self:center;color:var(--mut)}
+.backups{width:100%;border-collapse:collapse}.backups td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.flow{font-family:var(--mono);font-size:12px;white-space:nowrap}.flow span{color:var(--blue)}
+@media(max-width:640px){.backups td{display:block;border:0;padding:2px 0}.backups tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}}
+.road{list-style:none;margin:0;padding:0}.road li{padding:7px 10px;border:1px dashed var(--line);border-radius:8px;margin-bottom:6px}
+.road .r-next .chip{color:var(--amber)}.road .r-evaluating .chip{color:var(--violet)}
+footer{margin-top:24px;color:var(--mut);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+</style></head>
+<body><main>
+<header class="top">
+  <div><h1>Deus Lab</h1><p class="muted">Self-hosted homelab · built to practice building it</p></div>
+  <div class="gen"><small>Auto-generated weekly</small><b>Sun Dec 13, 2026 · 12:02 AM CST</b></div>
+</header>
+<div class="summary"><span class="chip ok">3/4 hosts awake</span><span class="chip ok">37 containers running</span><span class="chip teal">4/9 tailnet nodes online</span><span class="chip warn">9/10 Prometheus targets up</span><span class="chip ok">0 ports open to the internet</span></div>
+
+<div class="grid">
+<aside>
+  <section class="panel"><h2>Networks</h2><div class="net c-blue"><div><b>LAN</b><small>Lab + house · one L2 segment</small></div><code>192.168.0.0/24</code></div><div class="net c-amber"><div><b>IoT · VLAN 30</b><small>No lab access · HA reaches in via M920q leg</small></div><code>192.168.30.0/24</code></div><div class="net c-teal"><div><b>Tailnet</b><small>All remote access · M920q is exit node</small></div><code>100.64.0.0/10</code></div></section>
+  <section class="panel good"><h2>Open to the internet</h2><p class="big">Nothing.</p><ul class="tight"><li>0 port forwards</li><li>No public DNS records for the lab</li><li>Remote access only over Tailscale</li><li>Suricata IPS on the router</li></ul></section>
+  <section class="panel"><h2>How DNS resolves</h2><ul class="tight"><li>LAN clients → AdGuard (M920q, primary) / AdGuard (NAS, secondary) → upstream</li><li>Lab names → *.lab wildcard on nginx (M920q), TLS via DNS-01</li><li>Tailnet clients → MagicDNS → AdGuard</li></ul></section>
+  <section class="panel"><h2>Power</h2><div class="mini "><b>CyberPower SL700U</b><small>NAS (NUT server) · M920q · T430 PSU1 · Flex switches (USB)</small></div><div class="mini planned"><b>CyberPower CP1500PFCLCD</b><span class="chip dash">planned</span><small>deus-vult · larger loads</small></div></section>
+  <section class="panel"><h2>Schedules</h2><table class="jobs"><tr><td>Daily 06:56</td><td>Wake deus-vult (WoL)</td></tr><tr><td>Daily 07:00</td><td>Jarvis daily briefing (n8n)</td></tr><tr><td>Daily 20:30</td><td>x570-backup</td></tr><tr><td>Sun 09:00</td><td>Weekly lab report → Discord · updates need approval</td></tr><tr><td>Sun 09:30</td><td>This page regenerates</td></tr><tr><td>Sun 11:00</td><td>Jarvis failure review</td></tr><tr><td>Weekly</td><td>Encrypted off-site backup</td></tr></table></section>
+</aside>
+
+<div class="main">
+  <section class="panel"><h2>Path to the internet</h2><div class="chain"><div class="node cloud"><b>Internet</b><small>AT&amp;T Fiber · 1 Gbps</small></div><div class="wire"></div><div class="node dev"><b>AT&amp;T BGW320-500</b><small>IP passthrough</small></div><div class="wire"></div><div class="node dev"><b>UniFi Dream Router 7</b><small>Router/firewall · Suricata IPS · VLANs · Wi-Fi 7</small></div><div class="wire"></div><div class="node dev"><b>UniFi Flex 2.5G</b><small>Core switch · 2.5 GbE</small><small class="ports">1 uplink · 2 NAS · 3 T430 · 4 X570 · 5 Flex Mini</small></div></div><div class="fan"></div>
+    <div class="hosts">
+<article class="host">
+  <header><span class="dot up"></span><div><h3>M920q</h3><small>Always-on services · exit node</small></div>
+  <code class="ip">.91</code></header>
+  <div class="state up">online</div>
+  <div class="meta">Lenovo ThinkCentre M920q Tiny · Debian 13 · <span class="muted">Flex Mini</span></div>
+  <ul class="specs"><li>i5-8600T · 6c</li><li>32 GB</li><li>1 TB NVMe (980 Pro)</li><li>IoT VLAN leg eno2.30</li></ul>
+  <div class="svcs"><small class="muted">Service stack below ↓</small></div>
+  <div class="badges"><span class="chip teal">tailnet online</span><span class="chip ">UPS: SL700U battery</span></div>
+</article>
+<article class="host">
+  <header><span class="dot up"></span><div><h3>DXP2800</h3><small>Storage · backups · monitoring hub</small></div>
+  <code class="ip">.172</code></header>
+  <div class="state up">online</div>
+  <div class="meta">UGREEN DXP2800 NAS · UGOS · <span class="muted">2.5G · port 2</span></div>
+  <ul class="specs"><li>Intel N100</li><li>8 GB</li><li>RAID 1 · 2× WD Red Plus 4 TB</li></ul>
+  <div class="svcs"><span class="chip ">NUT server</span><span class="chip ">Scrutiny hub</span><span class="chip ">Netdata parent</span><span class="chip ">AdGuard (secondary)</span><span class="chip ">smartctl-exporter</span><span class="chip ">rclone → Google Drive</span></div>
+  <div class="badges"><span class="chip ">UPS: SL700U battery · NUT server</span></div>
+</article>
+<article class="host">
+  <header><span class="dot idle"></span><div><h3>T430</h3><small>Proxmox · security range (on demand)</small></div>
+  <code class="ip">.10</code></header>
+  <div class="state idle">standby · powered on demand</div>
+  <div class="meta">Dell PowerEdge T430 · Proxmox VE 9 · <span class="muted">2.5G · port 3</span></div>
+  <ul class="specs"><li>2× Xeon E5-2630 v3 · 16c/32t</li><li>96 GB ECC</li><li>PERC H730 · RAID 6 · 6× S3610 800 GB</li><li>Exos X16 16 TB (bulk)</li></ul>
+  <div class="svcs"><span class="chip ">Proxmox VE</span><span class="chip ">iDRAC8 (Redfish power control)</span></div>
+  <div class="badges"><span class="chip ">tailnet offline</span><span class="chip ">UPS: PSU1 battery · PSU2 surge</span></div>
+</article>
+<article class="host">
+  <header><span class="dot up"></span><div><h3>deus-vult</h3><small>Workstation · Jarvis GPU node</small></div>
+  <code class="ip">.24</code></header>
+  <div class="state up">Fedora</div>
+  <div class="meta">X570 build · Fedora 45 KDE / Windows 11 (games) · <span class="muted">2.5G · port 4</span></div>
+  <ul class="specs"><li>Ryzen 9 3900X · 12c/24t</li><li>64 GB DDR4-3200</li><li>RTX 4070 Super 12 GB (display · TTS · STT)</li><li>RTX 5060 Ti 16 GB (LLM)</li><li>12 TB storage</li></ul>
+  <div class="svcs"><span class="chip ">Ollama (gemma4:12b)</span><span class="chip ">Kokoro TTS</span><span class="chip ">Whisper STT (large-v3-turbo)</span><span class="chip ">Sunshine</span></div>
+  <div class="badges"><span class="chip teal">tailnet online</span><span class="chip ">UPS: none (moving to CP1500)</span></div>
+</article></div></section>
+
+  <section class="panel"><h2>M920q service stack</h2>
+    <p class="muted small">Docker Compose, deployed from a Git repo that only accepts committed changes · green = container seen running at build time</p>
+    <div class="stacks"><div class="stack"><h4>Edge &amp; auth</h4><ul><li><span class="dot sm up"></span>nginx<small>TLS reverse proxy</small></li><li><span class="dot sm up"></span>Authelia<small>SSO / MFA</small></li><li><span class="dot sm up"></span>AdGuard Home<small>DNS · primary</small></li><li><span class="dot sm up"></span>Homepage<small>dashboard</small></li></ul></div><div class="stack"><h4>Observability</h4><ul><li><span class="dot sm up"></span>Prometheus</li><li><span class="dot sm up"></span>Alertmanager</li><li><span class="dot sm up"></span>Grafana</li><li><span class="dot sm up"></span>Uptime Kuma</li><li><span class="dot sm up"></span>unpoller</li><li><span class="dot sm up"></span>Dozzle</li><li><span class="dot sm up"></span>sentinel</li><li><span class="dot sm up"></span>lab-report</li></ul></div><div class="stack"><h4>Automation &amp; inventory</h4><ul><li><span class="dot sm up"></span>n8n</li><li><span class="dot sm up"></span>NetBox</li><li><span class="dot sm up"></span>control-api<small>power · gaming mode · Lab Up/Down</small></li><li><span class="dot sm unk"></span>docker-socket-proxy</li></ul></div><div class="stack"><h4>Jarvis (AI assistant)</h4><ul><li><span class="dot sm up"></span>jarvis-bot</li><li><span class="dot sm up"></span>jarvis-voice</li><li><span class="dot sm up"></span>jarvis-speech</li><li><span class="dot sm up"></span>jarvis-rag</li><li><span class="dot sm up"></span>Open WebUI</li><li><span class="dot sm up"></span>SearXNG</li><li><span class="dot sm up"></span>Kokoro (CPU fallback)</li></ul></div><div class="stack"><h4>Home</h4><ul><li><span class="dot sm up"></span>Home Assistant</li><li><span class="dot sm up"></span>matter-server</li><li><span class="dot sm up"></span>zwave-js-ui</li><li><span class="dot sm up"></span>Scrypted</li></ul></div></div></section>
+
+  <section class="panel"><h2>Jarvis</h2><p class="muted small">Local voice + chat assistant that runs the lab semi-autonomously; risky actions wait for approval in Discord.</p>
+    <div class="pipe"><div class="step"><small class="where">M920q</small><b>Wake / turn detect</b><small>Smart Turn · speaker verification</small></div><div class="arrow">→</div><div class="step"><small class="where">4070 Super</small><b>Speech-to-text</b><small>Whisper large-v3-turbo</small></div><div class="arrow">→</div><div class="step"><small class="where">5060 Ti</small><b>Reasoning + tools</b><small>gemma4:12b on Ollama · RAG over the repo</small></div><div class="arrow">→</div><div class="step"><small class="where">4070 Super</small><b>Text-to-speech</b><small>Kokoro · ~245 ms to first audio</small></div></div><p class="muted small">CPU fallbacks on the M920q when the workstation is asleep or gaming</p></section>
+
+  <section class="panel"><h2>Backups &amp; restore tests</h2>
+    <table class="backups"><tr><td><b>m920q-backup</b><small>NetBox pg_dump, n8n, Jarvis, sentinel, HA, Open WebUI, zwave-js-ui, Authelia</small></td><td class="flow">M920q <span>→</span> NAS</td><td><span class="chip ok">restore-tested 7 d ago (HA check_config)</span></td></tr><tr><td><b>Off-site</b><small>Weekly encrypted rclone · keeps 3</small></td><td class="flow">NAS <span>→</span> Google Drive</td><td><span class="chip ok">restore-tested 19 d ago</span></td></tr><tr><td><b>x570-backup</b><small>Nightly 20:30 timer</small></td><td class="flow">deus-vult <span>→</span> NAS</td><td><span class="chip bad">never restore-tested</span></td></tr><tr><td><b>di-backup</b><small>ThinkPad T14 home</small></td><td class="flow">Laptop <span>→</span> NAS</td><td><span class="chip bad">never restore-tested</span></td></tr><tr><td><b>Offline copy</b><small>Switched USB hub · write then power off</small></td><td class="flow">NAS <span>→</span> SN570 (air-gapped)</td><td><span class="chip bad">never restore-tested</span></td></tr></table><p class='muted small'>Deliberately not backed up: Ollama models (re-downloadable), Scrutiny history, Laptop SD card</p></section>
+
+  <section class="panel"><h2>Roadmap</h2><ul class="road"><li class="r-next"><span class="chip dash">next</span>Case swap → Phanteks Enthoo Pro 2 Server + 860 EVO 2 TB</li><li class="r-next"><span class="chip dash">next</span>CP1500 UPS + NUT on deus-vult</li><li class="r-next"><span class="chip dash">next</span>Restore-test tracking in the weekly report</li><li class="r-evaluating"><span class="chip dash">evaluating</span>24 GB GPU for Jarvis (used 3090 / Titan RTX) via OCuLink</li><li class="r-planned"><span class="chip dash">planned</span>T430 security range: isolated bridge, Kali vs Wazuh / Security Onion / OpenVAS</li><li class="r-planned"><span class="chip dash">planned</span>OT mini-plant: OpenPLC + FUXA HMI + OPNsense IT/OT zones (Purdue)</li><li class="r-planned"><span class="chip dash">planned</span>Management + camera VLANs, onboarding SSID</li></ul></section>
+</div>
+</div>
+<footer>Sources: hand-kept inventory (lab.toml) · TCP probes from the M920q · docker ps · tailscale status · Prometheus. Tailscale addresses, credentials and domain names are never published.
+Built by <code>lab-map</code> · Mitch</footer>
+</main></body></html>
