@@ -60,9 +60,9 @@ footer{margin-top:24px;color:var(--mut);font-size:12px;border-top:1px solid var(
 <nav class="links"><a href="/">← mitchthedubs.com</a><a href="/Mitchell-Dubin-Resume-2026.pdf">Resume (PDF)</a><a href="https://github.com/Dubstep-626/homelab">Configs &amp; runbooks on GitHub</a><a href="https://github.com/Dubstep-626/homelab/tree/main/lab-map">How this page is built</a></nav>
 <header class="top">
   <div><h1>Deus Lab</h1><p class="muted">Self-hosted homelab · built to practice building it</p></div>
-  <div class="gen"><small>Regenerated on every lab commit + weekly</small><b>Sun Dec 20, 2026 · 9:31 AM CST</b></div>
+  <div class="gen"><small>Regenerated on every lab commit + weekly</small><b>Fri Dec 25, 2026 · 12:53 AM CST</b></div>
 </header>
-<div class="summary"><span class="chip ok">2/4 hosts awake</span><span class="chip ok">37 containers running</span><span class="chip teal">3/9 tailnet nodes online</span><span class="chip warn">8/10 Prometheus targets up</span><span class="chip ok">0 ports open to the internet</span></div>
+<div class="summary"><span class="chip ok">3/4 hosts awake</span><span class="chip ok">37 containers running</span><span class="chip teal">5/9 tailnet nodes online</span><span class="chip warn">10/11 Prometheus targets up</span><span class="chip ok">0 ports open to the internet</span></div>
 
 <div class="grid">
 <aside>
@@ -104,13 +104,13 @@ footer{margin-top:24px;color:var(--mut);font-size:12px;border-top:1px solid var(
   <div class="badges"><span class="chip ">tailnet offline</span><span class="chip ">UPS: PSU1 battery · PSU2 surge</span></div>
 </article>
 <article class="host">
-  <header><span class="dot idle"></span><div><h3>deus-vult</h3><small>Workstation · Jarvis GPU node</small></div>
+  <header><span class="dot up"></span><div><h3>deus-vult</h3><small>Workstation · Jarvis GPU node</small></div>
   <code class="ip">.24</code></header>
-  <div class="state idle">asleep · Wake-on-LAN</div>
+  <div class="state up">Fedora</div>
   <div class="meta">X570 build · Fedora 45 KDE / Windows 11 (games) · <span class="muted">2.5G · port 4</span></div>
   <ul class="specs"><li>Ryzen 9 3900X · 12c/24t</li><li>64 GB DDR4-3200</li><li>RTX 4070 Super 12 GB (display · TTS · STT)</li><li>RTX 5060 Ti 16 GB (LLM)</li><li>12 TB storage</li></ul>
   <div class="svcs"><span class="chip ">Ollama (gemma4:12b)</span><span class="chip ">Kokoro TTS</span><span class="chip ">Whisper STT (large-v3-turbo)</span><span class="chip ">Sunshine</span></div>
-  <div class="badges"><span class="chip ">tailnet offline</span><span class="chip ">UPS: none (moving to CP1500)</span></div>
+  <div class="badges"><span class="chip teal">tailnet online</span><span class="chip ">UPS: none (moving to CP1500)</span></div>
 </article></div></section>
 
   <section class="panel"><h2>M920q service stack</h2>
@@ -121,7 +121,7 @@ footer{margin-top:24px;color:var(--mut);font-size:12px;border-top:1px solid var(
     <div class="pipe"><div class="step"><small class="where">M920q</small><b>Wake / turn detect</b><small>Smart Turn · speaker verification</small></div><div class="arrow">→</div><div class="step"><small class="where">4070 Super</small><b>Speech-to-text</b><small>Whisper large-v3-turbo</small></div><div class="arrow">→</div><div class="step"><small class="where">5060 Ti</small><b>Reasoning + tools</b><small>gemma4:12b on Ollama · RAG over the repo</small></div><div class="arrow">→</div><div class="step"><small class="where">4070 Super</small><b>Text-to-speech</b><small>Kokoro · ~245 ms to first audio</small></div></div><p class="muted small">CPU fallbacks on the M920q when the workstation is asleep or gaming</p></section>
 
   <section class="panel"><h2>Backups &amp; restore tests</h2>
-    <table class="backups"><tr><td><b>m920q-backup</b><small>NetBox pg_dump, n8n, Jarvis, sentinel, HA, Open WebUI, zwave-js-ui, Authelia</small></td><td class="flow">M920q <span>→</span> NAS</td><td><span class="chip ok">restore-tested 14 d ago (HA check_config)</span></td></tr><tr><td><b>Off-site</b><small>Weekly encrypted rclone · keeps 3</small></td><td class="flow">NAS <span>→</span> Google Drive</td><td><span class="chip ok">restore-tested 26 d ago</span></td></tr><tr><td><b>x570-backup</b><small>Nightly 20:30 timer</small></td><td class="flow">deus-vult <span>→</span> NAS</td><td><span class="chip bad">never restore-tested</span></td></tr><tr><td><b>di-backup</b><small>ThinkPad T14 home</small></td><td class="flow">Laptop <span>→</span> NAS</td><td><span class="chip bad">never restore-tested</span></td></tr><tr><td><b>Offline copy</b><small>Switched USB hub · write then power off</small></td><td class="flow">NAS <span>→</span> SN570 (air-gapped)</td><td><span class="chip bad">never restore-tested</span></td></tr></table><p class='muted small'>Deliberately not backed up: Ollama models (re-downloadable), Scrutiny history, Laptop SD card</p></section>
+    <table class="backups"><tr><td><b>m920q-backup</b><small>NetBox pg_dump, n8n, Jarvis, sentinel, HA, Open WebUI, zwave-js-ui, Authelia</small></td><td class="flow">M920q <span>→</span> NAS</td><td><span class="chip ok">restore-tested 19 d ago (HA check_config)</span></td></tr><tr><td><b>Off-site</b><small>Weekly encrypted rclone · keeps 3</small></td><td class="flow">NAS <span>→</span> Google Drive</td><td><span class="chip ok">restore-tested 31 d ago</span></td></tr><tr><td><b>x570-backup</b><small>Nightly 20:30 timer</small></td><td class="flow">deus-vult <span>→</span> NAS</td><td><span class="chip bad">never restore-tested</span></td></tr><tr><td><b>di-backup</b><small>ThinkPad T14 home</small></td><td class="flow">Laptop <span>→</span> NAS</td><td><span class="chip bad">never restore-tested</span></td></tr><tr><td><b>Offline copy</b><small>Switched USB hub · write then power off</small></td><td class="flow">NAS <span>→</span> SN570 (air-gapped)</td><td><span class="chip bad">never restore-tested</span></td></tr></table><p class='muted small'>Deliberately not backed up: Ollama models (re-downloadable), Scrutiny history, Laptop SD card</p></section>
 
   <section class="panel"><h2>Roadmap</h2><ul class="road"><li class="r-next"><span class="chip dash">next</span>Case swap → Phanteks Enthoo Pro 2 Server + 860 EVO 2 TB</li><li class="r-next"><span class="chip dash">next</span>CP1500 UPS + NUT on deus-vult</li><li class="r-next"><span class="chip dash">next</span>Restore-test tracking in the weekly report</li><li class="r-evaluating"><span class="chip dash">evaluating</span>24 GB GPU for Jarvis (used 3090 / Titan RTX) via OCuLink</li><li class="r-planned"><span class="chip dash">planned</span>T430 security range: isolated bridge, Kali vs Wazuh / Security Onion / OpenVAS</li><li class="r-planned"><span class="chip dash">planned</span>OT mini-plant: OpenPLC + FUXA HMI + OPNsense IT/OT zones (Purdue)</li><li class="r-planned"><span class="chip dash">planned</span>Management + camera VLANs, onboarding SSID</li></ul></section>
 </div>
